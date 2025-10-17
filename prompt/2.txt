@@ -1,0 +1,37 @@
+Paso 2: Construyendo la Base de la Tarjeta
+Ahora, reemplacemos el texto que utilizamos como marcador de posición para la tarjeta real. Usaremos un widget Container, que es una caja versátil que nos permite establecer los diseños usando propiedades como padding, márgenes, bordes y colores.
+Establecer un Color de Fondo: En profile_screen.dart, modifica el Scaffold para que tenga un color de fondo. Esto hará que nuestra tarjeta de perfil blanca se destaque.
+// In ProfileScreen's build method
+return Scaffold(
+  backgroundColor: Colors.blueGrey, // Add this line
+  appBar: AppBar(
+    title: const Text('Profile'),
+    centerTitle: true,
+  ),
+  body: Center( // Keep the Center to center our card
+    // We will build the card here
+  ),
+);
+
+Crear el Contenedor de la Tarjeta: Reemplaza el widget Text dentro del Center con un Container. Este Container será nuestra tarjeta.
+// In ProfileScreen's body
+body: Center(
+  child: Container(
+    width: 300,
+    height: 450,
+    padding: const EdgeInsets.all(16.0),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(15.0),
+      boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha(51),
+                spreadRadius: 5,
+                blurRadius: 7,
+                offset: const Offset(0, 3), // changes position of shadow
+              ),
+            ],
+    ),
+    child: const Text('Card Content Goes Here'), // Placeholder
+  ),
+),

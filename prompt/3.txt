@@ -1,0 +1,54 @@
+### Paso 3: Agregando la Foto de Perfil y la Información del Usuario
+
+Los diseños en Flutter se construyen componiendo widgets dentro de otros widgets. Usaremos un`Column` para apilar los elementos del perfil verticalmente.
+
+1. **Agregar Assets:**
+    - En el directorio raíz de tu proyecto (al mismo nivel que `lib`), crea una nueva carpeta llamada `assets`.
+    - Dentro de `assets`, crea otra carpeta llamada `images`.
+    - Usa una foto de perfil cuadrada tuya (o usa alguna de las fotos que se te proporcionan [aquí](https://drive.google.com/drive/folders/1I4_qxFgwpNOa8f_66lJG9Mzig4XbATr8?usp=share_link)) y guárdala como `profile_pic.jpg` dentro de `assets/images/`.
+    - Ahora, debes informar a Flutter sobre este nuevo asset. Abre el archivo `pubspec.yaml` y encuentra la sección `flutter:`. Descomenta o agrega la parte `assets:` de esta manera:
+    
+    ```yaml
+    flutter:
+      uses-material-design: true
+      assets:
+        - assets/images/
+    ```
+    
+    - **IMPORTANTE:** La indentación en `pubspec.yaml` es muy estricta. `assets:` debe estar alineado con `uses-material-design:`. La línea `assets/images/` debe estar indentada debajo de `assets:`.
+
+Usar un Column: En profile_screen.dart, reemplaza el Text de marcador de posición dentro del Container de tu tarjeta con un widget Column. Un Column organiza sus children en una lista vertical.
+// Inside the Container
+child: Column(
+  mainAxisAlignment: MainAxisAlignment.center, // Center children vertically
+  children: <Widget>[],
+),
+
+Agregar el CircleAvatar: El widget CircleAvatar es perfecto para mostrar fotos de perfil. Agrégalo como el primer hijo del Column.
+// Inside the Column's children list
+const CircleAvatar(
+  radius: 60,
+  backgroundImage: AssetImage('assets/images/profile_pic.jpg'),
+),
+
+Agregar Espaciado: Para agregar algo de espacio entre el avatar y el texto que seguirá, podemos usar un SizedBox. Es un widget simple que solo ocupa espacio.
+// After the CircleAvatar
+const SizedBox(height: 16),
+
+Agregar Text de Información del Usuario: Agrega widgets Text para el nombre y el handle del usuario. Usaremos la propiedad style para personalizar su apariencia.
+// After the SizedBox
+const Text(
+  'Jane Doe',
+  style: TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+  ),
+),
+const SizedBox(height: 4),
+Text(
+  '@janedoe',
+  style: TextStyle(
+    fontSize: 16,
+    color: Colors.grey,
+  ),
+),
