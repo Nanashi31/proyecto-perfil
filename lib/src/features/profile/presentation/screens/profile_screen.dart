@@ -6,11 +6,30 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.blueGrey, // Add this line
       appBar: AppBar(
         title: const Text('Profile'),
+        centerTitle: true,
       ),
-      body: const Center(
-        child: Text('This is the Profile Screen!'),
+      body: Center(
+        child: Container(
+          width: 300,
+          height: 450,
+          padding: const EdgeInsets.all(16.0),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(15.0),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha(51),
+                spreadRadius: 5,
+                blurRadius: 7,
+                offset: const Offset(0, 3), // changes position of shadow
+              ),
+            ],
+          ),
+          child: const Text('Card Content Goes Here'), // Placeholder
+        ),
       ),
     );
   }
