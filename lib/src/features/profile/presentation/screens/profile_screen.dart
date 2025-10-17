@@ -37,7 +37,7 @@ class ProfileScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const Text(
-                'Jane Doe',
+                'Ramirez Lopez',
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -45,7 +45,7 @@ class ProfileScreen extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                '@janedoe',
+                '@michiramirez123',
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.grey,
