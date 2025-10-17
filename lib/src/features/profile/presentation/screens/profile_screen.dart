@@ -28,7 +28,31 @@ class ProfileScreen extends StatelessWidget {
               ),
             ],
           ),
-          child: const Text('Card Content Goes Here'), // Placeholder
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center, // Center children vertically
+            children: <Widget>[
+              const CircleAvatar(
+                radius: 60,
+                backgroundImage: AssetImage('assets/images/profile_pic.jpg'),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Jane Doe',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '@janedoe',
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.grey,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
